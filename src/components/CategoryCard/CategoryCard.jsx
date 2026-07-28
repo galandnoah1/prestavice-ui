@@ -9,7 +9,7 @@ export default function CategoryCard({ category }) {
     <button className="category-card" onClick={() => navigate(`/explorer?metier=${category.nom}`)}>
 
       <span className="category-card-name">{category.nom}</span>
-      <span className="category-card-count">{category.count} artisans</span>
+      <span className="category-card-count">{category.count} prestataire(s)</span>
     </button>
   )
 }
