@@ -154,8 +154,8 @@ export default function ExplorerPage() {
       <div className="container">
         <div className="section-header explorer-header">
           <span className="section-eyebrow">Explorer</span>
-          <h2>Trouvez l'artisan qu'il vous faut</h2>
-          <p>{results.length} artisan{results.length > 1 ? 's' : ''} trouvé{results.length > 1 ? 's' : ''}</p>
+          <h2>Trouvez le prestataire qu'il vous faut</h2>
+          <p>{results.length} prestataires{results.length > 1 ? 's' : ''} trouvé{results.length > 1 ? 's' : ''}</p>
         </div>
 
         <div className="explorer-filters card">
