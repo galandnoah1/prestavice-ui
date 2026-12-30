@@ -1,0 +1,21 @@
+# Dépendances et build (recréés dans Docker)
+node_modules
+dist
+
+# Git
+.git
+.gitignore
+
+# Variables d'environnement
+.env*
+!.env.production
+
+# Logs et éditeur
+*.log
+.vscode
+.idea
+
+# Fichiers Docker inutiles dans le build
+Dockerfile
+docker-compose.yml
+.dockerignore
