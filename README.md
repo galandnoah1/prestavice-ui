@@ -1,38 +1,50 @@
-# Prestavice
+# Prestavice (frontend)
 
-Plateforme de mise en relation entre clients et artisans au Cameroun.
+Application qui met en relation les citoyens avec les artisans de leur ville et de leur région.
 
-## Stack
+## Fonctionnalités
 
-- React 18 + Vite
-- React Router DOM
-- CSS pur (variables CSS, pas de framework)
-- lucide-react pour les icônes
+- Recherche d’artisans par ville et service, ou par géolocalisation (rayon de 20 km)
+- Publication de missions (titre, service, ville, description)
+- Consultation et acceptation des missions par les artisans, contact via WhatsApp
+- Profil artisan, notation par les clients, tableaux de bord
 
-## Démarrage
+## Technologies
+
+React, Vite, React Router, Axios, Lucide React, Nginx, Docker
+
+## Développement
+
+Prérequis : Node.js 24 et le backend lancé.
+
+Créez un fichier `.env` :
+
+```
+VITE_API_URL=http://localhost:8082/api/v1
+```
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # génère dist/
+npm run preview   # teste le build
 ```
 
-L'application démarre sur `http://localhost:5173`.
+## Déploiement avec Docker
 
-## Build de production
+Créez `.env.production` avec l’URL publique de l’API (aucun secret) :
+
+```
+VITE_API_URL=http://IP_DU_SERVEUR:8082/api/v1
+```
+
+Le `.dockerignore` doit contenir `!.env.production` après `.env*`.
 
 ```bash
-npm run build
-npm run preview
+docker build -t prestavicefront .
+docker run -d --restart unless-stopped -p 81:80 --name presta prestavicefront
 ```
 
-## Structure
+L’URL est figée au build : reconstruisez l’image après tout changement.
 
-```
-src/
-├── components/    # Composants réutilisables (Navbar, ArtisanCard, Sidebar, ...)
-├── pages/         # Toutes les pages de l'application
-├── layouts/        # Layouts (public, auth)
-├── context/        # AuthContext (authentification simulée en mémoire)
-├── data/           # Données mock (artisans, catégories, avis, demandes...)
-└── styles/         # Design tokens et styles globaux
-```
+> La géolocalisation du navigateur exige HTTPS (ou `localhost`).
