@@ -50,7 +50,7 @@ export default function RegisterPage() {
           role: 'ROLE_USER',
         })
       } else {
-        const position = await getCurrentPosition()
+        // const position = await getCurrentPosition()
 
         await artisanService.register({
           user: {
@@ -64,8 +64,8 @@ export default function RegisterPage() {
           city: form.ville,
           service: form.profession,
           bio: form.bio,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
+          // latitude: position.coords.latitude,
+          // longitude: position.coords.longitude,
         })
       }
 
