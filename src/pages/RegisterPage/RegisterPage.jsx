@@ -77,7 +77,13 @@ export default function RegisterPage() {
       } else if (err.code === 2 || err.code === 3) {
         setError('Impossible de récupérer votre position. Vérifiez votre connexion et réessayez.')
       } else {
-        setError(err.response?.data?.responseMessage || 'Une erreur est survenue')
+        const errors = err.response?.data?.errorList ?? []
+
+        setError(
+          errors.length > 0
+            ? errors.join('\n')
+            : err.response?.data?.responseMessage || 'Une erreur est survenue'
+        )
       }
     } finally {
       setLoading(false)
