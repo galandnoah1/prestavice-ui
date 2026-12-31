@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
   async function fetchCurrentUser() {
     try {
       const response = await axiosInstance.get('/auth/user')
-      const currentUser = response.data.data
+      const currentUser = response.data
       setUser(currentUser)
       return currentUser
     } catch (err) {
@@ -34,8 +34,7 @@ export function AuthProvider({ children }) {
 
   async function login(email, password) {
     const response = await axiosInstance.post('/auth/login', { email, password })
-    const { access_token } = response.data.data
-
+    const { access_token } = response.data
     localStorage.setItem('token', access_token)
     return await fetchCurrentUser()
   }
